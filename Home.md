@@ -38,8 +38,16 @@ This would allow new log files to be created on every start up. (could be useful
 * **appTitle**: Name of the application generating the log (Default: "better-logs")
 * **prune**: remove records older than the number days (Default: 10)
 
-### 
-Any reason to have it generate that just does 
+
+### Tags 
+
+tags are a way to filter or review the logs. 
+
+It allows the developer to include an array of tags that are then 
+inserted in a normalized fashion in the database. (Saves space if nothing else.)
+
+### Ideas or Open Questions
+Any reason to have it generate a function that wraps a log call for later?
 
 ```
 // in method 
