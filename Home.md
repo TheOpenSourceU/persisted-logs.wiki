@@ -13,6 +13,7 @@ const persistedlog = new BetterLog({
    useColor: true,
    silent: false, "hush all output but retain the db record",
    appTitle: "better-logs", // track the source
+   prune: 1000, // remove records older than 1000 days old
 }
 
 // anywhere a call can be made
@@ -29,12 +30,13 @@ pl.error("Errors are red, warn is orange, debug gray and log black")
 
 ## Options
 
-   dbName: 'sets-db-name.db',
-   usePrefix: true, // Put the prefix the file name with datetime code: yyyymmddhhmm
-   useColor: true,
-   silent: false, "hush all output but retain the db record",
-   appTitle: "better-logs", // track the source
-
+* **dbName**: The persisted log's file name on disk. Full Path too if applicable. (Default: 'better-logs.db')
+* **usePrefix**: Put the prefix the file name with datetime code: `yyyymmddhhmm`. 
+This would allow new log files to be created on every start up. (could be useful for docker, I think) (Default: false)
+* **useColor**: Use color output or not. Applies to the console output. (Default: true)
+* **silent**: Hushes all output but retains the db record (Default: false)
+* **appTitle**: Name of the application generating the log (Default: "better-logs")
+* **prune**: remove records older than the number days (Default: 10)
 
 ### 
 Any reason to have it generate that just does 
@@ -42,7 +44,7 @@ Any reason to have it generate that just does
 ```
 // in method 
 const f = () => {
-persistedlog.log("my message", {"with": "support for objects so that it records serialized"});
+   persistedlog.log("my message", {"with": "support for objects so that it records serialized"});
 }
 return f;
 // method...
