@@ -2,29 +2,32 @@ Welcome to the persisted-logs wiki!
 
 # BetterLogs (Persisted Logs)
 
-The intention of this product is to be persisted logs. Logs taht are stored in a persisted mannor. I elected to use sqlite. 
+The intention of this product is to be persisted logs. Logs that 
+are stored in a persisted manner. 
+
+I elected to use sqlite for logging because it is a simple, 
+well understood, and reliable database.
 
 ## Ideal Usage 
 
 ```
-const persistedlog = new BetterLog({
-   dbName: 'sets-db-name.db',
-   usePrefix: true, // Put the prefix the file name with datetime code: yyyymmddhhmm
-   useColor: true,
-   silent: false, "hush all output but retain the db record",
-   appTitle: "better-logs", // track the source
-   prune: 1000, // remove records older than 1000 days old
-}
+(async function() {
+  const bl = new BetterLog({ dbName:"unit-test-2.db",silent: false });
+  try {
+    await bl.info(['test', 'alina'], `This is an info message. ${Date.now()}`);
 
-// anywhere a call can be made
-persistedlog.log("my message", {"with": "support for objects so that it records serialized"});
-persistedlog.debug("messages are sent to both the console and the data store.)
+    await bl.debug(['debug','test', 'Alina'], 'This is a debug message');
+    await bl.error(['test', 'error', ' spaces-And-caps-SHOULD-be-lower-case'], `This is an error message. it gets ${Date.now()}` +
+      ' highlighted as an' +
+      ' error');
 
-const pl = persistedlog;
-
-pl.warn("The instance should be handled by reference such that they can all be used");
-
-pl.error("Errors are red, warn is orange, debug gray and log black")
+    await bl.warn(['test', 'warn', 'spaces are ok'], `This is a warning message. it gets highlighted as a warning ${Date.now()}`);
+  } catch (er) {
+    const _null = "[null]";
+    console.error(er?.toString() || _null);
+    await bl.error([], er?.toString() || _null);
+  }
+})();
 
 ```
 
@@ -45,15 +48,3 @@ tags are a way to filter or review the logs.
 
 It allows the developer to include an array of tags that are then 
 inserted in a normalized fashion in the database. (Saves space if nothing else.)
-
-### Ideas or Open Questions
-Any reason to have it generate a function that wraps a log call for later?
-
-```
-// in method 
-const f = () => {
-   persistedlog.log("my message", {"with": "support for objects so that it records serialized"});
-}
-return f;
-// method...
-```
