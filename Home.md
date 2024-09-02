@@ -2,12 +2,20 @@ Welcome to the persisted-logs wiki!
 
 # BetterLogs (Persisted Logs)
 
-The intention of this product is to be persisted logs. Logs that 
-are stored in a persisted manner. 
+Welcome! Thanks for stopping by!
+
+**This package provides a simple way to log messages to a persisted database.** 
+Useful, among other things, in searching and chasing bugs. It's power
+is in the SQL queries that can be run against the logs.
+
+It can supress all output to the console, but still log to the database... 
+Useful for production and similar.
 
 I elected to use sqlite for logging because it is a simple, 
-well understood, and reliable database.
+well understood, and reliable database. There are plenty 
+of viewers and GUI / UI tools for sqlite databases too.
 
+## Basic Example
 
 ```javascript
 import BetterLog from "persisted-logs";
@@ -45,7 +53,7 @@ import BetterLog from "persisted-logs";
 })();
 ```
 
-### SQL - The Real Power™
+## SQL - The Real Power™
 
 Consider the power of SQL in searching and filtering logs. For example,
 to search for logs with the tag "demo". Consider the benefit of using filters
@@ -71,7 +79,7 @@ order by t.created_on desc, al.id desc;
 * _**prune**: remove records older than the number days (Default: 10) (planned)_
 
 
-### Tags 
+## Tags 
 
 tags are a way to filter or review the logs. See the SQL example above.
 
